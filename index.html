@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Karla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            font-family: 'Raleway', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .content-element {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateX(100vw) translateX(-50%) translateY(-50%);
+            animation: slideInFromRight 1.5s ease-out forwards;
+            z-index: 1000;
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        .text-element {
+            font-size: clamp(1rem, 4vw, 2.5rem);
+            font-weight: 500;
+            color: black;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            line-height: 1.3;
+        }
+
+        .image-element {
+            max-width: 100%;
+            max-height: 60vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .image-with-text .image-element {
+            margin-bottom: 15px;
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                transform: translateX(100vw) translateX(-50%) translateY(-50%);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(-50%);
+                opacity: 1;
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.8s ease-in forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-50%) scale(0.9);
+            }
+        }
+
+        .instruction {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #888;
+            text-align: center;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-weight: 300;
+        }
+
+        .instruction.hidden {
+            opacity: 0;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 2000;
+            transition: background 0.3s ease;
+        }
+
+        .music-control:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .text-element {
+                font-size: clamp(2.5rem, 5vw, 2rem);
+            }
+
+            .image-element {
+                max-height: 50vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-element {
+                font-size: clamp(0.8rem, 6vw, 1.5rem);
+            }
+
+            .image-element {
+                max-height: 40vh;
+            }
+
+            .music-control {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="instruction" id="instruction">
+        Clique em qualquer lugar da tela para ver a mágica acontecer ✨
+    </div>
+
+    <button class="music-control" id="musicControl" style="display: none;">🔊</button>
+
+    <script>
+        // VARIÁVEL PARA A MÚSICA
+        // Substitua pela URL da sua música
+        const MUSICA_URL = "./music/music.mp3";
+
+        // VARIÁVEL PARA PERSONALIZAR AS FRASES E IMAGENS
+        // Você pode usar:
+        // - Apenas texto: "Sua frase aqui"
+        // - Apenas imagem: { imagem: "URL_DA_IMAGEM" }
+        // - Imagem com texto: { imagem: "URL_DA_IMAGEM", texto: "Sua frase" }
+        const FRASES = [
+            "De: Gutotão <br> Para: Katotona",
+            { imagem: "./img/IMG-20250518-WA0009.jpg" },
+            "Lembro de você me falando: 'Ain, você me seguia no Instagram mas não me deu parabéns!' 😶 ",
+            { imagem: "./img/IMG-20250516-WA0017.jpg", texto: "Hoje eu vou recompensar aquele dia!" },
+            "Então, aproveite esse dia especial, Karlinha! 🎉 <br> Com esse singelo presente :)",
+            { imagem: "./img/IMG-20250609-WA0008.jpg", texto: "Ain mamãe" },
+            { imagem: "./img/IMG-20250907-WA0032.jpg", texto: "Você se mostrou simples, desde a primeira vez que te vi! E isso é algo que admiro muito em você. O jeito Katotona de ser." },
+            { imagem: "./img/IMG-20250907-WA0024.jpg" },
+            { imagem: "./img/IMG-20250824-WA0002.jpg", texto: "Você é incrível do jeito que é! Até brava você me faz dar risada." },
+            { imagem: "./img/IMG-20250602-WA0004.jpg", texto: "Já falhei muito com você, e já te magooei muito." },
+            "Mas saiba que eu sempre tento melhorar, e que eu te amo muito! ❤️",
+            { imagem: "./img/IMG-20250705-WA0014.jpg", texto: "É a cada dia que passa, percebo a falta que você faria na minha vida! É no meio das minhas inseguranças e dúvidas." },
+            { imagem: "./img/IMG-20250907-WA0007.jpg", texto: "Descubro uma nova maneira de te amar e dar risada com você" },
+            { imagem: "./img/IMG-20250907-WA0029.jpg" ,texto: "Com você, até os momentos simples viram especiais ✨" },
+
+            {imagem: "./img/IMG-20250518-WA0013.jpg" , texto: "Você me inspira a ser alguém melhor todos os dias 💕" },
+
+            { imagem:"./img/IMG-20250923-WA0011.jpg", texto: "Não é só o seu sorriso... é o jeito todo Katotona que me conquista 😍" },
+
+            { imagem: "./img/IMG-20250419-WA0027.jpg", texto: "Mesmo quando a gente discorda, é com você que eu quero ficar ❤️" },
+
+            { imagem: "./img/IMG-20250907-WA0031.jpg",texto: "Você é meu porto seguro e, ao mesmo tempo, minha maior aventura 🌍" },
+
+            {  imagem: "./img/IMG-20250412-WA0001.jpg", texto: "Eu admiro sua força, sua simplicidade e sua maneira única de ver o mundo 🌹" },
+
+            {  imagem: "./img/1000034404.jpg", texto: "Não preciso de muito… só da sua companhia já basta! Aliás, CALMA CALABRESO" },
+
+            {  imagem: "./img/IMG-20250411-WA0015.jpg", texto: "Cada risada sua é como música pros meus ouvidos 🎶" },
+
+            {  imagem: "./img/IMG-20250514-WA0005.jpg", texto: "Você me mostra que o amor também pode ser leve e divertido 😁" },
+
+            {  imagem: "./img/IMG-20250907-WA0012.jpg", texto: "Se eu pudesse, congelava o tempo só pra ficar mais um pouco com você ⏳" },
+
+            {  imagem: "./img/IMG-20250907-WA0027.jpg", texto: "Minha sorte grande foi te encontrar no meio dessa vida maluca. oia minha cara de bravo com você mexendo na espinha" },
+
+            {  imagem: "./img/Imagem do WhatsApp de 2025-09-23 à(s) 19.43.45_f5af718c.jpg", texto: "Eu amo o jeito que você transforma meus dias ruins em dias melhores ☀️" },
+
+            {  imagem: "./img/IMG-20250907-WA0003.jpg", texto: "A gente pode até brigar… mas não existe ninguém que eu queira mais ao meu lado 💌" },
+
+            {  imagem: "./img/IMG-20250907-WA0015.jpg", texto: "Você é minha lembrança favorita e meu futuro preferido 💫" },
+
+        ];
+
+        let clickCount = 0;
+        const instruction = document.getElementById('instruction');
+        const musicControl = document.getElementById('musicControl');
+        const activeContents = new Set();
+        let audio = null;
+        let musicStarted = false;
+
+        function iniciarMusica() {
+            if (!musicStarted) {
+                audio = new Audio(MUSICA_URL);
+                audio.loop = true;
+                audio.volume = 0.3;
+
+                // Tenta tocar a música
+                audio.play().then(() => {
+                    musicStarted = true;
+                    musicControl.style.display = 'block';
+                }).catch((error) => {
+                    console.log("Não foi possível reproduzir a música automaticamente:", error);
+                    // Música será iniciada no próximo clique do usuário
+                });
+            }
+        }
+
+        function criarConteudoAnimado() {
+            // Remove instrução e inicia música no primeiro clique
+            if (clickCount === 0) {
+                instruction.classList.add('hidden');
+                iniciarMusica();
+            }
+
+            // Remove o conteúdo anterior se existir
+            if (activeContents.size > 0) {
+                const conteudoAnterior = activeContents.values().next().value;
+                conteudoAnterior.classList.add('fade-out');
+                activeContents.delete(conteudoAnterior);
+
+                setTimeout(() => {
+                    if (conteudoAnterior.parentNode) {
+                        conteudoAnterior.parentNode.removeChild(conteudoAnterior);
+                    }
+                }, 800);
+            }
+
+            const item = FRASES[clickCount % FRASES.length];
+            const elemento = document.createElement('div');
+            elemento.className = 'content-element';
+
+            if (typeof item === 'string') {
+                // Apenas texto
+                elemento.innerHTML = `<div class="text-element">${item}</div>`;
+            } else if (item.imagem && item.texto) {
+                // Imagem com texto
+                elemento.className += ' image-with-text';
+                elemento.innerHTML = `
+                    <img src="${item.imagem}" alt="Imagem" class="image-element" onerror="this.style.display='none';">
+                    <div class="text-element">${item.texto}</div>
+                `;
+            } else if (item.imagem) {
+                // Apenas imagem
+                elemento.innerHTML = `<img src="${item.imagem}" alt="Imagem" class="image-element" onerror="this.style.display='none';">`;
+            }
+
+            document.body.appendChild(elemento);
+            activeContents.add(elemento);
+
+            clickCount++;
+        }
+
+        // Controle de música
+        musicControl.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (audio) {
+                if (audio.paused) {
+                    audio.play();
+                    musicControl.textContent = '🔊';
+                } else {
+                    audio.pause();
+                    musicControl.textContent = '🔇';
+                }
+            }
+        });
+
+        // Event listener para cliques
+        document.addEventListener('click', function (e) {
+            if (e.target !== musicControl) {
+                criarConteudoAnimado();
+            }
+        });
+
+        // Previne seleção de texto
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'97b341f372a46278',t:'MTc1NzIxNzE5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
